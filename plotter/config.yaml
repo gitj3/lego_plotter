@@ -1,0 +1,56 @@
+# Robot Inventor 51515 small XY pen plotter (cartesian).
+# Calibrate mm_per_degree after a test square — see README.
+
+hub:
+  name: null          # null = first TECHNIC_LARGE hub found; or set e.g. "Hub Name"
+  simulate: true      # false when hub is ready and Bluetooth works
+  connect_timeout_s: 15
+
+kinematics:
+  type: cartesian     # cartesian | two_link
+  workspace:
+    width_mm: 180
+    height_mm: 120
+  canvas:
+    width_px: 800
+    height_px: 600
+  origin:
+    x_mm: 0
+    y_mm: 0
+  cartesian:
+    x_port: 0         # A — paper feed / X axis
+    y_port: 1         # B — pen arm / Y axis
+    pen_port: 2       # C — pen lift
+    x:
+      mm_per_degree: 0.35
+      offset_deg: 0
+      invert: false
+    y:
+      mm_per_degree: 0.25
+      offset_deg: 0
+      invert: true
+    pen:
+      up_deg: 0
+      down_deg: 55
+  two_link:
+    l1_mm: 80
+    l2_mm: 80
+    base_x_mm: 90
+    base_y_mm: 0
+    shoulder_port: 0
+    elbow_port: 1
+    pen_port: 2
+    shoulder_offset_deg: 0
+    elbow_offset_deg: 0
+    elbow_invert: false
+
+motion:
+  speed: 75
+  max_power: 100
+  end_state: hold     # hold | float | brake
+  min_step_mm: 0.8
+  send_rate_hz: 12
+
+server:
+  host: 0.0.0.0
+  port: 8765

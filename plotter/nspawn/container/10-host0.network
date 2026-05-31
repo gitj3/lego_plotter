@@ -1,0 +1,8 @@
+[Match]
+Name=host0
+
+[Network]
+DHCP=yes
+
+[DHCP]
+RouteMetric=100

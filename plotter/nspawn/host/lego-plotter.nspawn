@@ -1,0 +1,14 @@
+# /etc/systemd/nspawn/lego-plotter.nspawn
+# Attach container veth to host VLAN 11 (eno1.11).
+
+[Exec]
+Boot=yes
+PrivateUsers=no
+
+[Network]
+VirtualEthernet=extra
+Interface=eno1.11
+
+[Files]
+Bind=/home/ej3/dev/toys/lego
+BindReadOnly=/var/run/dbus/system_bus_socket

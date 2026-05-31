@@ -1,0 +1,17 @@
+[Unit]
+Description=LEGO plotter web UI and Mindstorms Bluetooth backend
+Documentation=file:/lego/plotter/README.md
+After=network-online.target lego-plotter-setup.service dbus.socket
+Wants=network-online.target
+Requires=lego-plotter-setup.service
+
+[Service]
+Type=simple
+WorkingDirectory=/lego/plotter
+Environment=DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
+ExecStart=/lego/.venv/bin/python -m plotter
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

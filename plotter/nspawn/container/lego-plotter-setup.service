@@ -1,0 +1,13 @@
+[Unit]
+Description=Install LEGO plotter Python dependencies
+After=local-fs.target
+Before=lego-plotter.service
+ConditionPathExists=/lego/requirements.txt
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/lego/plotter/nspawn/setup-in-container.sh
+
+[Install]
+WantedBy=multi-user.target
