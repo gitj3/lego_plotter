@@ -3,7 +3,6 @@
 Shared Python environment for LEGO Mindstorms / SPIKE work.
 
 **Runtime host:** `cod` (`~/dev/toys/lego`) — local Bluetooth for the Mindstorms hub.  
-**Development copy:** may also exist on `junco`; sync with rsync (see `plotter/nspawn/README.md`).
 
 ## Setup
 
